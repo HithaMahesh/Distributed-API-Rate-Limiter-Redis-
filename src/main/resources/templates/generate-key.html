@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Generate API Key</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5" style="max-width:700px;">
+
+    <h2 class="mb-4">Generate API Key</h2>
+
+    <div class="mb-3">
+
+        <a href="/dashboard" class="btn btn-secondary">
+            ← Dashboard
+        </a>
+
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <form
+            th:action="@{/dashboard/generate-key}"
+            method="post"
+            th:object="${request}">
+
+        <div class="mb-3">
+
+            <label>User</label>
+
+            <select
+                    class="form-select"
+                    th:field="*{userId}">
+
+                <option value="">Select User</option>
+
+                <option
+                        th:each="user : ${users}"
+                        th:value="${user.id}"
+                        th:text="${user.id + ' - ' + user.name}">
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label>Algorithm</label>
+
+            <select
+                    class="form-select"
+                    th:field="*{algorithm}">
+
+                <option value="FIXED_WINDOW">Fixed Window</option>
+                <option value="SLIDING_WINDOW">Sliding Window</option>
+                <option value="TOKEN_BUCKET">Token Bucket</option>
+                <option value="LEAKY_BUCKET">Leaky Bucket</option>
+
+            </select>
+
+        </div>
+
+        <button
+                type="submit"
+                class="btn btn-success">
+
+            Generate API Key
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
